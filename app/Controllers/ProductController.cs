@@ -38,5 +38,23 @@ namespace App.Controllers
             return Ok(Created);
         }
 
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateProduct(int id,[FromBody]UpdateProdectDto dto)
+        {
+            var product = await _productService.UpdateProductsAsync(id,dto);
+            return Ok(product);
+        }
+
+
+        [Authorize(Roles = "Admin")]
+        //[HttpDelete("id")]
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProduct(int id)
+        {
+            var product = await _productService.DeleteProduct(id);
+            return Ok(product);
+        }
     }
 }

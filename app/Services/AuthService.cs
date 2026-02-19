@@ -30,10 +30,10 @@ namespace App.Services
                 throw new Exception("User already exist");
             var user = new AppUser
             {
-                Email = dto.Email,
                 UserName = dto.UserName,
+                Email = dto.Email,
             };
-
+            
             var result = await _userManager.CreateAsync(user,dto.Password);
             if(!result.Succeeded)
             {
@@ -54,37 +54,45 @@ namespace App.Services
             return await BuildAuthReponse(user);
         }
 
-        
 
         private async Task<AuthResponseDto> BuildAuthReponse(AppUser user)
         {
             var roles = await _userManager.GetRolesAsync(user);
+
             var claims = new List<Claim>
-            {
-                new Claim(JwtRegisteredClaimNames.Sub,user.UserName),
-                new Claim("uid",user.Id),
-                //new Claim(JwtRegisteredClaimNames.Jti,Guid.NewGuid().ToString())
-            };
+            {   
+                new Claim(JwtRegisteredClaimNames.Sub, user.Id),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim(ClaimTypes.NameIdentifier, user.Id),
+                new Claim(ClaimTypes.Name, user.UserName)
+           };
+
             foreach (var role in roles)
                 claims.Add(new Claim(ClaimTypes.Role, role));
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));
-            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-            var expires = DateTime.UtcNow.AddMinutes(_jwt.DurationInMinutes);
+            var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_jwt.Key));
+
+            var creds = new SigningCredentials(
+                key, SecurityAlgorithms.HmacSha256);
+
+            var expires = DateTime.UtcNow
+                .AddMinutes(_jwt.DurationInMinutes);
+
             var token = new JwtSecurityToken(
                 issuer: _jwt.Issuer,
                 audience: _jwt.Audience,
                 claims: claims,
+                notBefore: DateTime.UtcNow,
                 expires: expires,
                 signingCredentials: creds
-             );
+            );
 
-            var accessToken = new JwtSecurityTokenHandler().WriteToken(token);
             return new AuthResponseDto
             {
                 UserName = user.UserName,
                 Email = user.Email,
-                Token = accessToken,
+                Token = new JwtSecurityTokenHandler().WriteToken(token),
                 Roles = roles.ToList(),
                 ExpireOn = expires
             };

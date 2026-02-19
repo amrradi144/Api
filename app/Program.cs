@@ -1,4 +1,5 @@
 using App.Data;
+using App.Helper;
 using App.Models;
 using App.Services;
 using App.Services.Interfaces;
@@ -11,6 +12,8 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(op =>
     op.UseSqlServer(builder.Configuration.GetConnectionString("con")));
+builder.Services.Configure<JWT>(
+    builder.Configuration.GetSection("JWT"));
 builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();

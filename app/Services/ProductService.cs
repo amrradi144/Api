@@ -1,4 +1,5 @@
 ﻿using App.Data;
+using App.DTOs;
 using App.Models;
 using App.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,28 @@ namespace App.Services
             await _context.SaveChangesAsync();
             return product;
         }
+        public async Task<Product> UpdateProductsAsync(int id, UpdateProdectDto dto)
+        {
+            var productUpdated = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+            if (productUpdated == null)
+                return null;
 
+            productUpdated.Name = dto.Name;
+            productUpdated.Price = dto.Price;
+            productUpdated.Stock = dto.Stock;
+            //_context.Products.Update(productUpdated);
+            await _context.SaveChangesAsync();
+            return productUpdated;
+        }
+
+        public async Task<bool> DeleteProduct(int id)
+        {
+            var productDeleted = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+            if (productDeleted == null)
+                return false;
+            _context.Products.Remove(productDeleted);
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }

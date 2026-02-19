@@ -17,12 +17,22 @@ namespace App.Controllers
         {
             _orderService = orderService;
         }
+        [HttpGet]
 
+        public async Task<IActionResult> GetAll()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            var orders = await _orderService.GetAll(userId);
+            return Ok(orders);
+        }
+        
         [HttpPost]
         public async Task<IActionResult> Create(CreateOrderDto dto)
         {
-            var userId = User.FindFirstValue("uid");
-            if (userId == null)
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
 
             await _orderService.CreateOrderAsync(userId, dto.Items);
