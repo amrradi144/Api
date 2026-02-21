@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="App/App.csproj" />
+  <Project Path="App.Application/App.Application.csproj" Id="393487f4-c104-493d-b533-133ba3936b67" />
+  <Project Path="App.Domain/App.Domain.csproj" Id="bafad9b2-bd0c-4578-b4a9-c65c3503c2c8" />
+  <Project Path="App.Infrastructure/App.Infrastructure.csproj" Id="aafa5308-16f0-40df-8280-520fcc62d485" />
+  <Project Path="App/App.Api.csproj" />
 </Solution>

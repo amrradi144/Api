@@ -1,5 +1,5 @@
-﻿using App.DTOs;
-using App.Services.Interfaces;
+﻿using App.Application.DTOs;
+using App.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

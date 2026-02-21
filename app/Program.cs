@@ -1,8 +1,8 @@
-using App.Data;
-using App.Helper;
-using App.Models;
-using App.Services;
-using App.Services.Interfaces;
+using App.Application.Interfaces;
+using App.Domain.Models;
+using App.Infrastructure.Data;
+using App.Infrastructure.Helper;
+using App.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
